@@ -8,7 +8,12 @@ const inputClass = "mb-2 me-2 rounded border border-neutral-300 px-2 py-1";
 
 export default function WorkingWithRemoteArrays() {
   const API = `${HTTP_SERVER}/lab5/todos`;
-  const [todo, setTodo] = useState({ id: "1", title: "NodeJS Assignment" });
+  const [todo, setTodo] = useState({
+    id: "1",
+    title: "NodeJS Assignment",
+    description: "Create a NodeJS server with ExpressJS",
+    completed: false,
+  });
   return (
     <div id="wd-working-with-remote-arrays">
       <h3>Working with Arrays</h3>
@@ -62,10 +67,40 @@ export default function WorkingWithRemoteArrays() {
           Update Todo
         </a>
       </div>
-      {/* TODO (On your own §5.2.4.7): a description text input and a completed
-          checkbox, with links "Describe Todo ID = …" and "Complete Todo ID = …"
-          to /lab5/todos/:id/description/:description and
-          /lab5/todos/:id/completed/:completed */}
+      <div className="flex items-center">
+        <input
+          id="wd-todo-completed"
+          type="checkbox"
+          className="mb-2 me-2"
+          checked={todo.completed}
+          onChange={(e) => setTodo({ ...todo, completed: e.target.checked })}
+        />
+        <label htmlFor="wd-todo-completed" className="mb-2 me-2">
+          Completed
+        </label>
+        <a
+          id="wd-complete-todo"
+          className={linkClass}
+          href={`${API}/${todo.id}/completed/${todo.completed}`}
+        >
+          Complete Todo ID = {todo.id}
+        </a>
+      </div>
+      <div>
+        <input
+          id="wd-todo-description"
+          className={`${inputClass} w-96`}
+          value={todo.description}
+          onChange={(e) => setTodo({ ...todo, description: e.target.value })}
+        />
+        <a
+          id="wd-describe-todo"
+          className={linkClass}
+          href={`${API}/${todo.id}/description/${todo.description}`}
+        >
+          Describe Todo ID = {todo.id}
+        </a>
+      </div>
       <hr />
     </div>
   );

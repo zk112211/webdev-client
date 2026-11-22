@@ -14,7 +14,14 @@ export default function WorkingWithRemoteObjects() {
     completed: false,
     score: 0,
   });
+  const [module, setModule] = useState({
+    id: "M101",
+    name: "Introduction to Express",
+    description: "Create RESTful routes with Node.js and Express",
+    course: "CS5610",
+  });
   const ASSIGNMENT_API_URL = `${HTTP_SERVER}/lab5/assignment`;
+  const MODULE_API_URL = `${HTTP_SERVER}/lab5/module`;
   return (
     <div id="wd-working-with-remote-objects">
       <h3>Working With Objects</h3>
@@ -50,12 +57,86 @@ export default function WorkingWithRemoteObjects() {
           onChange={(e) => setAssignment({ ...assignment, title: e.target.value })}
         />
       </div>
-      {/* TODO (On your own §5.2.3.4): a number input + Update Score link and a
-          checkbox + Update Completed link for the assignment */}
+      <div className="flex items-center gap-2">
+        <a
+          id="wd-update-assignment-score"
+          className={linkClass}
+          href={`${ASSIGNMENT_API_URL}/score/${assignment.score}`}
+        >
+          Update Score
+        </a>
+        <input
+          id="wd-assignment-score"
+          type="number"
+          className="mb-2 rounded border border-neutral-300 px-2 py-1"
+          value={assignment.score}
+          onChange={(e) =>
+            setAssignment({ ...assignment, score: parseInt(e.target.value) || 0 })
+          }
+        />
+      </div>
+      <div className="flex items-center gap-2">
+        <a
+          id="wd-update-assignment-completed"
+          className={linkClass}
+          href={`${ASSIGNMENT_API_URL}/completed/${assignment.completed}`}
+        >
+          Update Completed
+        </a>
+        <input
+          id="wd-assignment-completed"
+          type="checkbox"
+          className="mb-2"
+          checked={assignment.completed}
+          onChange={(e) =>
+            setAssignment({ ...assignment, completed: e.target.checked })
+          }
+        />
+        <label htmlFor="wd-assignment-completed" className="mb-2">
+          Completed
+        </label>
+      </div>
       <h4>Module (On Your Own)</h4>
-      {/* TODO (On your own §5.2.3.4, graded): a module state variable and
-          Get Module, Get Module Name, Update Module Name, and Update Module
-          Description links/inputs against /lab5/module */}
+      <a id="wd-retrieve-module" className={linkClass} href={MODULE_API_URL}>
+        Get Module
+      </a>
+      <a
+        id="wd-retrieve-module-name"
+        className={linkClass}
+        href={`${MODULE_API_URL}/name`}
+      >
+        Get Module Name
+      </a>
+      <div className="flex items-center gap-2">
+        <a
+          id="wd-update-module-name"
+          className={linkClass}
+          href={`${MODULE_API_URL}/name/${module.name}`}
+        >
+          Update Module Name
+        </a>
+        <input
+          id="wd-module-name"
+          className="mb-2 rounded border border-neutral-300 px-2 py-1"
+          value={module.name}
+          onChange={(e) => setModule({ ...module, name: e.target.value })}
+        />
+      </div>
+      <div className="flex items-center gap-2">
+        <a
+          id="wd-update-module-description"
+          className={linkClass}
+          href={`${MODULE_API_URL}/description/${module.description}`}
+        >
+          Update Module Description
+        </a>
+        <input
+          id="wd-module-description"
+          className="mb-2 w-96 rounded border border-neutral-300 px-2 py-1"
+          value={module.description}
+          onChange={(e) => setModule({ ...module, description: e.target.value })}
+        />
+      </div>
       <hr />
     </div>
   );

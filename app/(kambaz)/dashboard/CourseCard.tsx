@@ -79,8 +79,9 @@ export default function CourseCard({
                 type="button"
                 id="wd-unenroll-course-click"
                 className="ms-2 inline-flex items-center justify-center rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
-                onClick={(event) => {
+                onClick={async (event) => {
                   event.preventDefault();
+                  await client.unenrollFromCourse(currentUser._id, course._id);
                   unenroll(currentUser._id, course._id);
                 }}
               >
@@ -91,8 +92,9 @@ export default function CourseCard({
                 type="button"
                 id="wd-enroll-course-click"
                 className="ms-2 inline-flex items-center justify-center rounded bg-green-600 px-3 py-1.5 text-sm font-medium text-white"
-                onClick={(event) => {
+                onClick={async (event) => {
                   event.preventDefault();
+                  await client.enrollIntoCourse(currentUser._id, course._id);
                   enroll(currentUser._id, course._id);
                 }}
               >

@@ -41,8 +41,20 @@ export default function QueryParameters() {
       >
         Subtract {a} - {b}
       </a>
-      {/* TODO (On your own §5.2.2.2): links wd-query-parameter-multiply and
-          wd-query-parameter-divide using operation=multiply / divide */}
+      <a
+        id="wd-query-parameter-multiply"
+        className={linkClass}
+        href={`${HTTP_SERVER}/lab5/calculator?operation=multiply&a=${a}&b=${b}`}
+      >
+        Multiply {a} &times; {b}
+      </a>
+      <a
+        id="wd-query-parameter-divide"
+        className={linkClass}
+        href={`${HTTP_SERVER}/lab5/calculator?operation=divide&a=${a}&b=${b}`}
+      >
+        Divide {a} &divide; {b}
+      </a>
       <hr />
     </div>
   );

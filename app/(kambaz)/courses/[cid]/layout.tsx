@@ -29,9 +29,20 @@ export default function CoursesLayout({
   // TODO §4.10.7
   const { currentUser } = useAccountContext();
   const enrollments = useEnrollmentsStore((state) => state.enrollments);
+  const setEnrollments = useEnrollmentsStore((state) => state.setEnrollments);
+  const [enrollmentsLoaded, setEnrollmentsLoaded] = useState(false);
+  // enrollments live on the server; wait for them before redirecting
+  useEffect(() => {
+    client.findAllEnrollments().then((data) => {
+      setEnrollments(data);
+      setEnrollmentsLoaded(true);
+    });
+  }, [setEnrollments]);
   const router = useRouter();
   const allowed =
-    !currentUser || isEnrolled(enrollments, currentUser._id, courseId);
+    !currentUser ||
+    !enrollmentsLoaded ||
+    isEnrolled(enrollments, currentUser._id, courseId);
   useEffect(() => {
     if (!allowed) router.replace("/dashboard");
   }, [allowed, router]);

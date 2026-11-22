@@ -25,15 +25,16 @@ export default function Dashboard() {
       ? courses.filter((c) => isEnrolled(enrollments, currentUser._id, c._id))
       : courses;
   const enroll = useEnrollmentsStore((state) => state.enroll);
-  // §5.4.5: the course list comes from Express; the store is a client cache.
-  // TODO (On your own §5.4.8): once enrollments live on the server, load
-  // client.findMyCourses() for a signed-in user instead of filtering here.
+  const setEnrollments = useEnrollmentsStore((state) => state.setEnrollments);
+  // §5.4.5 and §5.4.8: courses and enrollments come from Express; the stores
+  // are client caches.
   useEffect(() => {
     const load = async () => {
       setCourses(await client.fetchAllCourses());
+      setEnrollments(await client.findAllEnrollments());
     };
     load();
-  }, [currentUser, setCourses]);
+  }, [currentUser, setCourses, setEnrollments]);
   const onAddCourse = async () => {
     const newCourse = await client.createCourse(course);
     addCourse(newCourse);

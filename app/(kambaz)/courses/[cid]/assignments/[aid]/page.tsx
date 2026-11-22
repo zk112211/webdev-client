@@ -1,11 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import {
   emptyAssignment,
   useAssignmentsStore,
 } from "../../../../store/assignmentsStore";
+import * as client from "../../../client";
 
 export default function AssignmentEditor() {
   const params = useParams();
@@ -17,16 +18,31 @@ export default function AssignmentEditor() {
     state.assignments.find((a) => a._id === aid),
   );
   // TODO §4.10.6
+  const setAssignments = useAssignmentsStore((state) => state.setAssignments);
   const addAssignment = useAssignmentsStore((state) => state.addAssignment);
   const updateAssignment = useAssignmentsStore((state) => state.updateAssignment);
   const [assignment, setAssignment] = useState(
     existing ?? { ...emptyAssignment, course: cid },
   );
-  const save = () => {
+  // opening the editor URL directly skips the list, so load from the server
+  useEffect(() => {
+    if (existing || aid === "new") return;
+    const load = async () => {
+      const assignments = await client.findAssignmentsForCourse(cid);
+      setAssignments(assignments);
+      const found = assignments.find((a: { _id: string }) => a._id === aid);
+      if (found) setAssignment(found);
+    };
+    load();
+  }, [aid, cid, existing, setAssignments]);
+  const save = async () => {
     if (existing) {
-      updateAssignment(assignment);
+      const saved = await client.updateAssignment(assignment);
+      updateAssignment(saved);
     } else {
-      addAssignment({ ...assignment, course: cid });
+      // the server replaces the placeholder _id with a real one
+      const created = await client.createAssignmentForCourse(cid, assignment);
+      addAssignment(created);
     }
     router.push(`/courses/${cid}/assignments`);
   };

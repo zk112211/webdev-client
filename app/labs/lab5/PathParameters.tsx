@@ -41,8 +41,20 @@ export default function PathParameters() {
       >
         Subtract {a} - {b}
       </a>
-      {/* TODO (On your own §5.2.2.1): links wd-path-parameter-multiply and
-          wd-path-parameter-divide to /lab5/multiply/a/b and /lab5/divide/a/b */}
+      <a
+        id="wd-path-parameter-multiply"
+        className={linkClass}
+        href={`${HTTP_SERVER}/lab5/multiply/${a}/${b}`}
+      >
+        Multiply {a} &times; {b}
+      </a>
+      <a
+        id="wd-path-parameter-divide"
+        className={linkClass}
+        href={`${HTTP_SERVER}/lab5/divide/${a}/${b}`}
+      >
+        Divide {a} &divide; {b}
+      </a>
       <hr />
     </div>
   );
