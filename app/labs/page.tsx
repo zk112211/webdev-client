@@ -13,6 +13,24 @@ export default function Labs() {
       >
         GitHub repository
       </a>
+      <br />
+      <a
+        href="https://github.com/zk112211/webdev-server"
+        id="wd-github-server"
+        target="_blank"
+        rel="noreferrer"
+      >
+        Server GitHub repository
+      </a>
+      <br />
+      <a
+        href={process.env.NEXT_PUBLIC_HTTP_SERVER}
+        id="wd-server-root"
+        target="_blank"
+        rel="noreferrer"
+      >
+        Server (Render)
+      </a>
       <ul>
         <li>
           <Link href="/labs/lab1" id="wd-lab1-link">

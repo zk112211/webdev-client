@@ -13,6 +13,8 @@ const LINKS = [
   { href: "/book/ch1", id: "wd-toc-book-link", label: "Chapter 1", match: () => false },
   // With AI §3.8.2
   { href: "https://kambaz.dev/book/ch3", id: "wd-book-ch3-link", label: "Book Ch3", match: () => false },
+  { href: "https://github.com/zk112211/webdev-server", id: "wd-toc-server-github", label: "Server GitHub", match: () => false },
+  { href: process.env.NEXT_PUBLIC_HTTP_SERVER ?? "", id: "wd-toc-server-root", label: "Server", match: () => false },
 ] as const;
 
 const activeStyle = {

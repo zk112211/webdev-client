@@ -19,19 +19,20 @@ const emptyCourse: Course = {
 
 type CoursesStore = {
   courses: Course[];
+  setCourses: (courses: Course[]) => void;
   addCourse: (course: Course) => void;
   deleteCourse: (courseId: string) => void;
   updateCourse: (course: Course) => void;
 };
 
 export const useCoursesStore = create<CoursesStore>((set) => ({
-  courses: coursesJson,
+  // The server is the source of truth; this is a client cache filled by
+  // fetchAllCourses, and addCourse appends the course the server returned.
+  courses: [],
+  setCourses: (courses) => set({ courses }),
   addCourse: (course) =>
     set((state) => ({
-      courses: [
-        ...state.courses,
-        { ...emptyCourse, ...course, _id: crypto.randomUUID() },
-      ],
+      courses: [...state.courses, course],
     })),
   deleteCourse: (courseId) =>
     set((state) => ({

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CourseCard from "./CourseCard";
 import {
   emptyCourse,
@@ -8,9 +8,11 @@ import {
 } from "../store/coursesStore";
 import { useAccountContext } from "../account/AccountContext";
 import { isEnrolled, useEnrollmentsStore } from "../store/enrollmentsStore";
+import * as client from "../courses/client";
 
 export default function Dashboard() {
   const courses = useCoursesStore((state) => state.courses);
+  const setCourses = useCoursesStore((state) => state.setCourses);
   const addCourse = useCoursesStore((state) => state.addCourse);
   const updateCourse = useCoursesStore((state) => state.updateCourse);
   const [course, setCourse] = useState<Course>(emptyCourse);
@@ -22,6 +24,26 @@ export default function Dashboard() {
     currentUser && !showAllCourses
       ? courses.filter((c) => isEnrolled(enrollments, currentUser._id, c._id))
       : courses;
+  const enroll = useEnrollmentsStore((state) => state.enroll);
+  // §5.4.5: the course list comes from Express; the store is a client cache.
+  // TODO (On your own §5.4.8): once enrollments live on the server, load
+  // client.findMyCourses() for a signed-in user instead of filtering here.
+  useEffect(() => {
+    const load = async () => {
+      setCourses(await client.fetchAllCourses());
+    };
+    load();
+  }, [currentUser, setCourses]);
+  const onAddCourse = async () => {
+    const newCourse = await client.createCourse(course);
+    addCourse(newCourse);
+    // the server enrolls the creator; mirror that in the client enrollments
+    if (currentUser) enroll(currentUser._id, newCourse._id);
+  };
+  const onUpdateCourse = async () => {
+    const saved = await client.updateCourse(course);
+    updateCourse(saved);
+  };
   return (
     <div id="wd-dashboard">
       <div className="flex items-center justify-between">
@@ -45,7 +67,7 @@ export default function Dashboard() {
           type="button"
           className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
           id="wd-add-new-course-click"
-          onClick={() => addCourse(course)}
+          onClick={onAddCourse}
         >
           Add
         </button>
@@ -53,7 +75,7 @@ export default function Dashboard() {
           type="button"
           className="rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
           id="wd-update-course-click"
-          onClick={() => updateCourse(course)}
+          onClick={onUpdateCourse}
         >
           Update
         </button>

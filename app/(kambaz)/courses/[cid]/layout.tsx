@@ -7,6 +7,7 @@ import Breadcrumb from "./Breadcrumb";
 import { useCoursesStore } from "../../store/coursesStore";
 import { useAccountContext } from "../../account/AccountContext";
 import { isEnrolled, useEnrollmentsStore } from "../../store/enrollmentsStore";
+import * as client from "../client";
 
 export default function CoursesLayout({
   children,
@@ -17,6 +18,13 @@ export default function CoursesLayout({
   const courseId = typeof cid === "string" ? cid : "";
   const courses = useCoursesStore((state) => state.courses);
   const course = courses.find((c) => c._id === courseId);
+  const setCourses = useCoursesStore((state) => state.setCourses);
+  // opening a course URL directly skips the Dashboard, so fill the cache here
+  useEffect(() => {
+    if (courses.length === 0) {
+      client.fetchAllCourses().then(setCourses);
+    }
+  }, [courses.length, setCourses]);
   const [showCourseNav, setShowCourseNav] = useState(true);
   // TODO §4.10.7
   const { currentUser } = useAccountContext();
