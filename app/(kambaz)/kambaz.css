@@ -49,3 +49,8 @@
   border-left: 3px solid black !important;
   font-weight: 600;
 }
+
+/* Pazza: no default link underlines (no Tailwind preflight in Kambaz) */
+#wd-pazza a {
+  text-decoration: none;
+}
