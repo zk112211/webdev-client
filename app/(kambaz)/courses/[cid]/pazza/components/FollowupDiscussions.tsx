@@ -237,6 +237,7 @@ function DiscussionNode({
 
       {editing ? (
         <div className="mt-1 space-y-1">
+          <label className="block text-xs font-semibold text-neutral-700">Edit {noun}</label>
           <textarea
             value={editText}
             onChange={(e) => setEditText(e.target.value)}
@@ -280,6 +281,7 @@ function DiscussionNode({
       <div className={replies.length > 0 ? "mt-2 pl-4" : "mt-1"}>
         {replying ? (
           <div className="space-y-1">
+            <label className="block text-xs font-semibold text-neutral-700">Reply</label>
             <textarea
               value={reply}
               onChange={(e) => setReply(e.target.value)}

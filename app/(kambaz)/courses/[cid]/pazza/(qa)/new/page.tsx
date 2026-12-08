@@ -13,6 +13,7 @@ export default function NewPostPage() {
   const router = useRouter();
   const upsertPost = usePazzaStore((s) => s.upsertPost);
   const selectedFolder = usePazzaStore((s) => s.selectedFolder);
+  const setSearch = usePazzaStore((s) => s.setSearch);
   const base = `/courses/${courseId}/pazza`;
 
   // Snapshot the initial value once so later folder-filter changes don't reset the form.
@@ -24,6 +25,8 @@ export default function NewPostPage() {
   const handleSubmit = async (input: PostInput) => {
     const created = await client.createPost(courseId, input);
     upsertPost(created);
+    // make sure the new post is visible (and highlighted) in the list
+    setSearch("");
     router.push(`${base}/post/${created._id}`);
   };
 

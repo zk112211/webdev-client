@@ -1,5 +1,4 @@
 "use client";
-import { useState } from "react";
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
 import { usePazzaStore, useVisiblePosts } from "../store";
@@ -18,7 +17,8 @@ export default function PostListSidebar() {
   const search = usePazzaStore((s) => s.search);
   const setSearch = usePazzaStore((s) => s.setSearch);
   const posts = useVisiblePosts();
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const collapsedGroups = usePazzaStore((s) => s.collapsedGroups);
+  const toggleGroup = usePazzaStore((s) => s.toggleGroup);
 
   const toggleButton = (
     <button
@@ -65,6 +65,7 @@ export default function PostListSidebar() {
         <input
           id="wd-pazza-search"
           type="search"
+          aria-label="Search posts"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search posts..."
@@ -79,12 +80,15 @@ export default function PostListSidebar() {
           </div>
         )}
         {groups.map((g) => {
-          const isCollapsed = !!collapsed[g.label];
+          // never hide the selected post (e.g. one just created)
+          const isCollapsed =
+            collapsedGroups.includes(g.label) &&
+            !g.items.some((p) => p._id === currentPostId);
           return (
             <section key={g.label}>
               <button
                 type="button"
-                onClick={() => setCollapsed({ ...collapsed, [g.label]: !isCollapsed })}
+                onClick={() => toggleGroup(g.label)}
                 className="flex w-full items-center gap-1 border-b border-neutral-300 bg-neutral-200 px-2 py-1 text-left text-xs font-semibold uppercase text-neutral-700 hover:bg-neutral-300"
                 aria-expanded={!isCollapsed}
               >

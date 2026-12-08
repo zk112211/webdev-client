@@ -58,6 +58,11 @@ export default function Labs() {
           </Link>
         </li>
         <li>
+          <Link href="/team" id="wd-labs-team-link">
+            Final Project: Team &amp; Repositories
+          </Link>
+        </li>
+        <li>
           <Link href="/" id="wd-kambaz-link">
             Kambaz
           </Link>

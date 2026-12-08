@@ -61,6 +61,10 @@ export default function Signin() {
       <Link id="wd-signup-link" href="/account/signup">
         Sign up
       </Link>
+      <hr className="my-4" />
+      <Link id="wd-team-link" href="/team" className="text-blue-600">
+        Project team &amp; GitHub repositories
+      </Link>
     </div>
   );
 }

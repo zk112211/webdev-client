@@ -123,7 +123,12 @@ export default function PostEditor({ initial, mode, postId, onSubmit, onCancel }
     () =>
       members
         .filter((m) => m._id !== currentUser?._id)
-        .sort((a, b) => a.name.localeCompare(b.name)),
+        .sort(
+          (a, b) =>
+            // instructors first, then everyone else, each alphabetically
+            Number(isInstructor(b)) - Number(isInstructor(a)) ||
+            a.name.localeCompare(b.name),
+        ),
     [members, currentUser?._id],
   );
   const filteredMembers = useMemo(() => {
@@ -341,7 +346,7 @@ export default function PostEditor({ initial, mode, postId, onSubmit, onCancel }
               <span className="text-sm text-neutral-500">No folders yet.</span>
             )}
           </div>
-          {isInstructor(currentUser) && (
+          {isInstructor(currentUser) ? (
             <Link
               id="wd-pazza-manage-folders-link"
               href={`${base}/manage`}
@@ -349,6 +354,14 @@ export default function PostEditor({ initial, mode, postId, onSubmit, onCancel }
             >
               Manage and reorder folders
             </Link>
+          ) : (
+            <span
+              id="wd-pazza-manage-folders-link"
+              title="Only instructors can manage folders"
+              className="mt-1 inline-block cursor-not-allowed text-sm text-neutral-400"
+            >
+              Manage and reorder folders (instructors only)
+            </span>
           )}
           <FieldError id="wd-pazza-post-folders-error" message={shownErrors.folders} />
         </div>

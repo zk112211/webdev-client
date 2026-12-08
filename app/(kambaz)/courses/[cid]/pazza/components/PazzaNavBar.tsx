@@ -32,10 +32,10 @@ export default function PazzaNavBar() {
       </Link>
       <span
         id="wd-pazza-course-name"
-        className="mr-3 max-w-[220px] truncate text-sm font-semibold text-neutral-100"
+        className="mr-3 max-w-[320px] truncate text-sm font-semibold text-neutral-100"
         title={course ? `${course.number} ${course.name}` : courseId}
       >
-        {course ? course.number || course.name : courseId}
+        {course ? [course.number, course.name].filter(Boolean).join(" ") : courseId}
       </span>
       <Link href={base} id="wd-pazza-tab-qa" className={tabClass(!onManage)}>
         Q&amp;A

@@ -26,15 +26,21 @@ export function RichTextEditor({
   onChange,
   placeholder,
   minHeight = 160,
+  ariaLabel,
 }: {
   id?: string;
+  ariaLabel?: string;
   value: string;
   onChange: (html: string) => void;
   placeholder?: string;
   minHeight?: number;
 }) {
   return (
-    <div id={id} className="wd-rte bg-white" style={{ ["--rte-min-h" as string]: `${minHeight}px` }}>
+    <div
+      id={id}
+      role="group"
+      aria-label={ariaLabel ?? placeholder}
+      className="wd-rte bg-white" style={{ ["--rte-min-h" as string]: `${minHeight}px` }}>
       <ReactQuill theme="snow" value={value} onChange={onChange} modules={MODULES} placeholder={placeholder} />
       <style>{`.wd-rte .ql-editor{min-height:var(--rte-min-h)}`}</style>
     </div>

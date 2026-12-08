@@ -135,7 +135,8 @@ function AnswerItem({ answer, onChange }: { answer: Answer; onChange: () => Prom
       </div>
       {editing ? (
         <div className="space-y-2">
-          <RichTextEditor value={content} onChange={setContent} placeholder="Edit your answer" />
+          <label className="block text-sm font-semibold text-neutral-800">Edit answer</label>
+          <RichTextEditor value={content} onChange={setContent} placeholder="Edit your answer" ariaLabel="Edit answer" />
           <AiDraftControls postId={answer.post} value={content} onDraft={setContent} />
           <div className="flex gap-2">
             <button

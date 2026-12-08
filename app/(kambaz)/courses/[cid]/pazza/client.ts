@@ -31,6 +31,16 @@ export const findMembers = async (cid: string): Promise<Member[]> =>
   (await api.get(`${COURSES}/${cid}/pazza/users`)).data;
 
 // ---------- folders ----------
+export type PazzaPrefs = {
+  selectedFolder: string | null;
+  showPostList: boolean;
+  collapsedGroups: string[];
+};
+export const findPrefs = async (cid: string): Promise<PazzaPrefs> =>
+  (await api.get(`${COURSES}/${cid}/pazza/prefs`)).data;
+export const updatePrefs = async (cid: string, prefs: Partial<PazzaPrefs>): Promise<PazzaPrefs> =>
+  (await api.put(`${COURSES}/${cid}/pazza/prefs`, prefs)).data;
+
 export const findFolders = async (cid: string): Promise<Folder[]> =>
   (await api.get(`${COURSES}/${cid}/pazza/folders`)).data;
 export const createFolder = async (cid: string, name: string): Promise<Folder> =>
