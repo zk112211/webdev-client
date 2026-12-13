@@ -9,8 +9,8 @@ export default function Module({ module }: { module: CourseModule }) {
   const onUpdateModule = async (updated: CourseModule) => {
     const toSave = { ...updated };
     delete toSave.editing;
-    const saved = await client.updateModule(toSave);
-    updateModule({ ...saved, editing: false });
+    await client.updateModule(toSave);
+    updateModule({ ...toSave, editing: false });
   };
   return (
     <li className="wd-module mb-5 overflow-hidden border border-neutral-400 p-0 text-xl">

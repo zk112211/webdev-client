@@ -29,6 +29,11 @@ export default function AccountNavigation() {
               : "Profile"}
         </Link>
       ))}
+      {currentUser && currentUser.role === "ADMIN" && (
+        <Link href="/account/users" className={linkClass("/account/users")}>
+          Users
+        </Link>
+      )}
     </div>
   );
 }

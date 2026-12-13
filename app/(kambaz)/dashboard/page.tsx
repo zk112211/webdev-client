@@ -42,8 +42,8 @@ export default function Dashboard() {
     if (currentUser) enroll(currentUser._id, newCourse._id);
   };
   const onUpdateCourse = async () => {
-    const saved = await client.updateCourse(course);
-    updateCourse(saved);
+    await client.updateCourse(course);
+    updateCourse(course);
   };
   return (
     <div id="wd-dashboard">
