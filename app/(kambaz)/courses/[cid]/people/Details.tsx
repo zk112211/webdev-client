@@ -83,9 +83,14 @@ export default function PeopleDetails({
           />
         )}
       </div>
-      {/* TODO (On your own §6.2.6.6): your own extra field goes here */}
       {editing && (
         <div className="my-2 flex flex-col gap-2">
+          <input
+            value={user.section ?? ""}
+            onChange={(e) => setUser({ ...user, section: e.target.value })}
+            placeholder="Section"
+            className="wd-edit-section rounded border border-neutral-300 px-2 py-1"
+          />
           <input
             type="email"
             value={user.email ?? ""}
